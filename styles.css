@@ -14,8 +14,10 @@
   --accent: #e03a1e;
   --accent-hover: #c52e15;
   --accent-soft: #fdece8;
-  --ok: #186346;
-  --ok-soft: #e6f4ee;
+  --amber: #f4be2c;
+  --amber-soft: #fef6dc;
+  --ok: #145c43;
+  --ok-soft: #e3f4ec;
   --vk: #0077ff;
   --vk-hover: #0066db;
 
@@ -122,10 +124,11 @@ h3 {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--amber);
+  color: var(--ink);
+  border: 2px solid var(--ink);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -308,7 +311,8 @@ h3 {
   padding: 6px 11px;
   border: 2px solid var(--ink);
   border-radius: 6px;
-  background: var(--white);
+  background: var(--amber);
+  color: var(--ink);
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -360,6 +364,18 @@ h3 {
   font-family: var(--font-display);
   font-size: 16px;
   margin-bottom: 3px;
+}
+
+.num-box:nth-child(1) {
+  background: var(--amber-soft);
+}
+
+.num-box:nth-child(2) {
+  background: var(--ok-soft);
+}
+
+.num-box:nth-child(3) {
+  background: var(--white);
 }
 
 .num-box em {
@@ -533,7 +549,7 @@ h3 {
 }
 
 .ticker__track span:nth-child(even) {
-  color: var(--accent);
+  color: var(--amber);
 }
 
 @keyframes marquee {
@@ -636,7 +652,8 @@ h3 {
   font-weight: 800;
   padding: 4px 8px;
   border-radius: 6px;
-  background: var(--bg);
+  background: var(--amber);
+  color: var(--ink);
   border: 1.5px solid var(--ink);
 }
 
@@ -1397,28 +1414,29 @@ h3 {
 }
 
 .checklist-box {
-  background: var(--bg);
+  background: var(--ok);
+  color: #fff;
   border: 2px solid var(--ink);
   border-radius: var(--r-lg);
-  padding: 22px;
-  box-shadow: 5px 5px 0 var(--ink);
+  padding: 24px;
+  box-shadow: 6px 6px 0 var(--ink);
   display: grid;
-  gap: 11px;
+  gap: 12px;
 }
 
 .checklist-box__head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--ink);
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
 }
 
 .checklist-box__head span {
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--amber);
 }
 
 .prep-item {
@@ -1426,6 +1444,7 @@ h3 {
   align-items: flex-start;
   gap: 10px;
   font-size: 14.5px;
+  color: #fff;
   cursor: pointer;
 }
 
@@ -1433,13 +1452,13 @@ h3 {
   width: 18px;
   height: 18px;
   margin-top: 2px;
-  accent-color: var(--accent);
+  accent-color: var(--amber);
   flex-shrink: 0;
 }
 
 .prep-item input:checked + span {
   text-decoration: line-through;
-  color: var(--ink-muted);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* FAQ */
@@ -1497,7 +1516,7 @@ h3 {
 
 /* Final CTA Block */
 .cta-block {
-  background: var(--bg);
+  background: var(--amber);
   border: 2px solid var(--ink);
   border-radius: var(--r-lg);
   padding: 36px;
@@ -1515,7 +1534,7 @@ h3 {
 
 .cta-block p {
   margin: 0 0 16px;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .cta-meta {
@@ -1526,8 +1545,9 @@ h3 {
 }
 
 .cta-meta a {
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .cta-block__btns {
