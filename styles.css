@@ -138,20 +138,19 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
-/* Scroll Reveal Choreography */
+/* Scroll Reveal Choreography — pure opacity + subtle vertical glide (zero text shimmer) */
 .reveal {
   opacity: 0;
-  transform: translateY(26px) scale(0.985);
-  transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
-  will-change: opacity, transform;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Header */
+/* Header — fixed height (no padding jump on scroll) */
 .header {
   position: fixed;
   top: 0;
@@ -159,17 +158,16 @@ h1, h2, h3, h4 {
   right: 0;
   z-index: 70;
   padding: 12px 0;
-  transition: background-color 0.35s var(--ease), padding 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
   border-bottom: 1px solid transparent;
 }
 
 .header.is-scrolled {
-  padding: 8px 0;
-  background: rgba(5, 19, 23, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  background: rgba(5, 19, 23, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
 }
 
 .header__inner {
@@ -452,47 +450,37 @@ h1, h2, h3, h4 {
   z-index: 1;
 }
 
+/* Pure radial-gradient soft ambient glows — zero blur-filter jitter */
 .hero__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.42;
   pointer-events: none;
   z-index: 0;
-  animation: orbDrift 16s ease-in-out infinite alternate;
+  transform: translateZ(0);
 }
 
 .hero__orb--1 {
-  width: 420px;
-  height: 420px;
-  top: -110px;
-  left: -90px;
-  background: #00e599;
+  width: 680px;
+  height: 680px;
+  top: -220px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(0, 229, 153, 0.22) 0%, rgba(0, 229, 153, 0.06) 42%, transparent 72%);
 }
 
 .hero__orb--2 {
-  width: 380px;
-  height: 380px;
-  top: 60px;
-  right: -120px;
-  background: #00c2ff;
-  animation-delay: -5s;
+  width: 640px;
+  height: 640px;
+  top: -60px;
+  right: -210px;
+  background: radial-gradient(circle, rgba(0, 194, 255, 0.2) 0%, rgba(0, 194, 255, 0.05) 45%, transparent 72%);
 }
 
 .hero__orb--3 {
-  width: 300px;
-  height: 300px;
-  bottom: -100px;
-  left: 42%;
-  background: #ff6b2b;
-  opacity: 0.25;
-  animation-delay: -9s;
-}
-
-@keyframes orbDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(34px, -24px, 0) scale(1.08); }
-  100% { transform: translate3d(-24px, 28px, 0) scale(0.95); }
+  width: 540px;
+  height: 540px;
+  bottom: -200px;
+  left: 36%;
+  background: radial-gradient(circle, rgba(255, 118, 64, 0.14) 0%, rgba(255, 118, 64, 0.03) 45%, transparent 72%);
 }
 
 .hero__wrap {
@@ -603,15 +591,19 @@ h1, h2, h3, h4 {
   line-height: 1.35;
 }
 
-/* Hero Showcase 3D Card */
+/* Hero Showcase Soft Floating Card (no jittery 3D tilt) */
 .showcase-card {
   position: relative;
   border-radius: 28px;
   padding: 8px;
-  background: linear-gradient(145deg, rgba(0, 229, 153, 0.35), rgba(0, 194, 255, 0.14), rgba(255, 255, 255, 0.06));
-  box-shadow: var(--shadow-lg);
-  transition: transform 0.25s var(--ease);
-  transform-style: preserve-3d;
+  background: linear-gradient(145deg, rgba(0, 229, 153, 0.26), rgba(0, 194, 255, 0.12), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 24px 54px rgba(4, 16, 19, 0.34);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+.showcase-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 30px 64px rgba(4, 16, 19, 0.42), 0 0 40px rgba(0, 229, 153, 0.12);
 }
 
 .showcase-card__media {
@@ -920,9 +912,9 @@ h1, h2, h3, h4 {
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
+  transform: translate3d(0, -4px, 0);
   border-color: var(--c);
-  box-shadow: 0 22px 44px rgba(7, 25, 30, 0.11);
+  box-shadow: 0 18px 38px rgba(7, 25, 30, 0.09);
 }
 
 .service-card:hover::before {
@@ -1270,25 +1262,24 @@ h1, h2, h3, h4 {
 .calc-bg-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
   pointer-events: none;
-  opacity: 0.25;
+  transform: translateZ(0);
 }
 
 .calc-bg-glow--1 {
-  width: 480px;
-  height: 480px;
-  top: -120px;
-  left: -120px;
-  background: #00e599;
+  width: 720px;
+  height: 720px;
+  top: -240px;
+  left: -240px;
+  background: radial-gradient(circle, rgba(0, 229, 153, 0.18) 0%, rgba(0, 229, 153, 0.04) 45%, transparent 72%);
 }
 
 .calc-bg-glow--2 {
-  width: 440px;
-  height: 440px;
-  bottom: -140px;
-  right: -100px;
-  background: #00c2ff;
+  width: 680px;
+  height: 680px;
+  bottom: -240px;
+  right: -220px;
+  background: radial-gradient(circle, rgba(0, 194, 255, 0.16) 0%, rgba(0, 194, 255, 0.04) 45%, transparent 72%);
 }
 
 .calc-grid {

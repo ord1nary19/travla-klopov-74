@@ -163,7 +163,7 @@
   }
 
   /* =========================================================================
-     2. Hero Cold-Fog Particle Mist Canvas (60fps lightweight)
+     2. Hero Cold-Fog Soft Ambient Particles (pauses off-screen, zero jitter)
      ========================================================================= */
   function initMistCanvas() {
     const canvas = document.getElementById('mistCanvas');
@@ -173,20 +173,20 @@
 
     let w = 0;
     let h = 0;
-    let mouseX = -999;
-    let mouseY = -999;
+    let running = true;
+    let rafId = null;
 
     const colors = [
       'rgba(0, 229, 153, ',
       'rgba(0, 194, 255, ',
-      'rgba(180, 255, 232, ',
+      'rgba(200, 255, 238, ',
     ];
 
     const particles = [];
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = rect.width;
       h = rect.height;
       canvas.width = Math.round(w * dpr);
@@ -196,31 +196,20 @@
 
     function createParticles() {
       particles.length = 0;
-      const count = w < 720 ? 22 : 42;
+      const count = w < 720 ? 10 : 18;
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1.5 + Math.random() * 4.5,
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: -(0.18 + Math.random() * 0.42),
-          alpha: 0.14 + Math.random() * 0.34,
+          r: 2 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -(0.08 + Math.random() * 0.18),
+          alpha: 0.12 + Math.random() * 0.2,
           color: colors[i % colors.length],
           phase: Math.random() * Math.PI * 2,
         });
       }
     }
-
-    canvas.parentElement.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseX = e.clientX - rect.left;
-      mouseY = e.clientY - rect.top;
-    });
-
-    canvas.parentElement.addEventListener('pointerleave', () => {
-      mouseX = -999;
-      mouseY = -999;
-    });
 
     resize();
     createParticles();
@@ -230,64 +219,65 @@
     });
 
     function tick(time) {
+      if (!running) return;
       ctx.clearRect(0, 0, w, h);
       for (const p of particles) {
-        p.x += p.vx + Math.sin(time * 0.0008 + p.phase) * 0.18;
+        p.x += p.vx + Math.sin(time * 0.00045 + p.phase) * 0.08;
         p.y += p.vy;
 
-        const dx = p.x - mouseX;
-        const dy = p.y - mouseY;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < 110) {
-          const push = (1 - dist / 110) * 0.9;
-          p.x += (dx / dist) * push;
-          p.y += (dy / dist) * push;
-        }
-
-        if (p.y < -16) {
-          p.y = h + 16;
+        if (p.y < -18) {
+          p.y = h + 18;
           p.x = Math.random() * w;
         }
-        if (p.x < -16) p.x = w + 16;
-        if (p.x > w + 16) p.x = -16;
+        if (p.x < -18) p.x = w + 18;
+        if (p.x > w + 18) p.x = -18;
 
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
         grad.addColorStop(0, `${p.color}${p.alpha})`);
         grad.addColorStop(1, `${p.color}0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
         ctx.fill();
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(tick);
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const vis = entries[0].isIntersecting;
+        if (vis && !running) {
+          running = true;
+          rafId = requestAnimationFrame(tick);
+        } else if (!vis && running) {
+          running = false;
+          if (rafId) cancelAnimationFrame(rafId);
+        }
+      });
+      obs.observe(canvas.parentElement);
+    }
+
+    rafId = requestAnimationFrame(tick);
   }
 
   /* =========================================================================
-     3. 3D Hero Tilt & Service Card Cursor Spotlight
+     3. Soft Service Card Cursor Spotlight (no jittery 3D tilt)
      ========================================================================= */
   function initPointerPolish() {
     if (REDUCED_MOTION || window.matchMedia('(pointer: coarse)').matches) return;
 
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`;
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-      });
-    });
-
     document.querySelectorAll('[data-spotlight]').forEach((card) => {
+      let frame = null;
       card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        if (frame) return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        frame = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${cx - r.left}px`);
+          card.style.setProperty('--my', `${cy - r.top}px`);
+          frame = null;
+        });
       });
     });
   }
@@ -370,28 +360,6 @@
       if (e.key === 'ArrowLeft') setPos(pos - 5);
       if (e.key === 'ArrowRight') setPos(pos + 5);
     });
-
-    // Subtle one-time demo glide when first scrolled into view
-    if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          if (!entries[0].isIntersecting) return;
-          obs.disconnect();
-          const start = performance.now();
-          function hint(now) {
-            if (dragging) return;
-            const t = Math.min(1, (now - start) / 1400);
-            const wave = Math.sin(t * Math.PI * 2) * 14 * (1 - t * 0.35);
-            setPos(52 + wave);
-            if (t < 1) requestAnimationFrame(hint);
-            else setPos(52);
-          }
-          setTimeout(() => requestAnimationFrame(hint), 280);
-        },
-        { threshold: 0.45 }
-      );
-      obs.observe(slider);
-    }
   }
 
   /* =========================================================================
