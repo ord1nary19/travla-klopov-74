@@ -939,7 +939,6 @@
   // Boot
   syncStaticPricesAndContacts();
   initScrollChoreography();
-  initMistCanvas();
   initPointerPolish();
   initDistrictRadar();
   initBeforeAfterSlider();
