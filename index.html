@@ -4,43 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Дезинфекция, дезинсекция, дератизация в Челябинске — выезд сегодня</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23F4BE2C' stroke='%23111111' stroke-width='5'/%3E%3Cpath d='M32 14L48 20V33C48 43 41 49.5 32 53C23 49.5 16 43 16 33V20L32 14Z' fill='%23111111'/%3E%3Cpath d='M25 32.5L30 37.5L40 26.5' fill='none' stroke='%23F4BE2C' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="description" content="Уничтожение клопов, тараканов, грызунов и плесени в Челябинске и Копейске. Анонимный выезд в обычной одежде, препараты 4 класса, договор и гарантия. Онлайн-расчёт цены." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <!-- Header -->
+  <!-- Top Service Strip -->
+  <div class="strip">
+    <div class="container strip__inner">
+      <span>Челябинск, Копейск и ближайшие районы · Ежедневно 08:00–23:00 (срочный выезд 24/7)</span>
+      <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="strip__link">Группа ВК: vk.ru/travla_klopov</a>
+    </div>
+  </div>
+
+  <!-- Clean Utility Header -->
   <header class="header">
     <div class="container header__inner">
       <a href="#" class="logo">
-        <span class="logo__tag" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#111111" stroke="#111111"/>
-            <path d="m8.8 12.2 2.2 2.2 4.4-4.6" stroke="#F4BE2C" stroke-width="2.4"/>
-          </svg>
-        </span>
-        <div>
-          <strong>ДЕЗСЛУЖБА ЧЕЛЯБИНСК</strong>
-          <span>Дезинфекция · Дезинсекция · Дератизация</span>
-        </div>
+        <strong>Дезинфекция · Челябинск</strong>
+        <span>Дезинсекция · Дератизация · Дезинфекция</span>
       </a>
 
       <nav class="nav" aria-label="Навигация">
         <a href="#services">Услуги</a>
-        <a href="#truth">Почему не спрей</a>
-        <a href="#calculator">Калькулятор</a>
+        <a href="#calculator">Расчёт цены</a>
         <a href="#prices">Прайс</a>
-        <a href="#cases">Кейсы</a>
-        <a href="#prep">Памятка</a>
+        <a href="#cases">Примеры работ</a>
+        <a href="#prep">Подготовка</a>
+        <a href="#faq">Вопросы</a>
       </nav>
 
       <div class="header__actions">
-        <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">ВК-группа</a>
-        <a href="#calculator" class="btn btn--accent btn--sm">Узнать цену</a>
-        <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
+        <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Написать в ВК</a>
+        <a href="#calculator" class="btn btn--primary btn--sm">Узнать цену</a>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -49,264 +48,167 @@
     <div class="mobile-nav" id="mobileMenu" hidden>
       <div class="container mobile-nav__inner">
         <a href="#services">Услуги</a>
-        <a href="#truth">Магазин vs Мастер</a>
         <a href="#calculator">Калькулятор и фото</a>
         <a href="#prices">Прайс-лист</a>
-        <a href="#cases">Примеры выездов</a>
-        <a href="#prep">Памятка подготовки</a>
+        <a href="#cases">Примеры работ</a>
+        <a href="#prep">Подготовка квартиры</a>
+        <a href="#faq">Частые вопросы</a>
         <div class="mobile-nav__btns">
-          <a href="#calculator" class="btn btn--accent btn--full">Рассчитать стоимость</a>
-          <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--full">Написать в ВКонтакте</a>
+          <a href="#calculator" class="btn btn--primary btn--full">Рассчитать стоимость</a>
+          <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--full">Открыть группу ВК</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- BOLD EDITORIAL HERO + INTERACTIVE APARTMENT TREATMENT MAP -->
+    <!-- DIRECT, HUMAN HERO (NO FAKE AI PHOTOS, NO NEON) -->
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__left">
-          <div class="badge-row">
-            <span class="stamp stamp--red">ВЫЕЗД СЕГОДНЯ · ОТ 45 МИН</span>
-            <span class="stamp">АНОНИМНО · БЕЗ НАКЛЕЕК</span>
-          </div>
+          <div class="urgent-note">Свободный мастер в Челябинске · Выезд сегодня от 45 минут</div>
 
-          <h1>Уничтожаем клопов, тараканов и грызунов в Челябинске — <span>без второго круга</span></h1>
+          <h1>Уничтожение клопов, тараканов и грызунов в Челябинске</h1>
 
           <p class="hero__lead">
-            Никакой показухи: приезжаем в обычной одежде и на обычной машине, за 40 минут проходим все реальные очаги холодным или горячим туманом, выдаём договор и гарантию до 12 месяцев.
+            Обрабатываем квартиры, частные дома, подвалы, кафе и склады. Работаем сертифицированными препаратами 4 класса без разводов и едкого запаха. Выдаём договор с гарантией.
           </p>
 
           <div class="hero__cta">
-            <a href="#calculator" class="btn btn--accent btn--lg">Рассчитать цену за 30 сек →</a>
+            <a href="#calculator" class="btn btn--primary btn--lg">Рассчитать стоимость</a>
             <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">Написать в ВКонтакте</a>
           </div>
 
-          <div class="hero__numbers">
-            <div class="num-box">
-              <strong class="tabular">от <em data-price-key="klop_base">1 500 ₽</em></strong>
-              <span>Цена фиксируется до работы</span>
+          <div class="hero__facts">
+            <div>
+              <strong>Анонимный выезд</strong>
+              <span>Мастер в обычной одежде, машина без наклеек</span>
             </div>
-            <div class="num-box">
-              <strong>4 класс</strong>
-              <span>Безопасно детям и питомцам</span>
+            <div>
+              <strong>Фиксированная цена</strong>
+              <span>Называем сумму до начала работ, без доплат на месте</span>
             </div>
-            <div class="num-box">
-              <strong>0 ₽</strong>
-              <span>Выезд по всему Челябинску</span>
+            <div>
+              <strong>Договор и гарантия</strong>
+              <span>От 6 до 12 месяцев, акты для физлиц и юрлиц</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Apartment Hotspot Floorplan (Human Utility, Zero AI Photos) -->
-        <div class="floorplan-card">
-          <div class="floorplan-card__head">
-            <div>
-              <strong>Где прячутся вредители в квартире?</strong>
-              <span>Нажмите на зону — покажем, что и чем обрабатываем</span>
-            </div>
-            <span class="fp-pill">Схема работы</span>
+        <!-- Right: Honest Practical Quick-Check Card instead of AI stock photo -->
+        <div class="hero-card">
+          <div class="hero-card__head">
+            <span>Быстрая оценка по Челябинску</span>
+            <strong class="tabular">от <em data-price-key="klop_base">1 500 ₽</em></strong>
           </div>
 
-          <div class="fp-grid" id="roomMap" role="tablist" aria-label="Зоны обработки квартиры">
-            <button type="button" class="fp-room is-active" data-room="bedroom">
-              <span class="fp-room__code">01</span>
-              <strong>Спальня и диван</strong>
-              <small>Клопы · швы, ламели, розетки</small>
+          <div class="quick-rows">
+            <button type="button" class="q-row" data-select-pest="klopy">
+              <span>Постельные клопы</span>
+              <b class="tabular">от <i data-price-key="klop_base">1 500 ₽</i></b>
             </button>
-            <button type="button" class="fp-room" data-room="kitchen">
-              <span class="fp-room__code">02</span>
-              <strong>Кухня и гарнитур</strong>
-              <small>Тараканы · мотор холодильника, цоколь</small>
+            <button type="button" class="q-row" data-select-pest="tarakany">
+              <span>Тараканы в квартире / кафе</span>
+              <b class="tabular">от <i data-price-key="tarakan_base">1 400 ₽</i></b>
             </button>
-            <button type="button" class="fp-room" data-room="bath">
-              <span class="fp-room__code">03</span>
-              <strong>Санузел и стояки</strong>
-              <small>Плесень, мокрицы · трубы и углы</small>
+            <button type="button" class="q-row" data-select-pest="gryzuny">
+              <span>Мыши и крысы (дератизация)</span>
+              <b class="tabular">от <i data-price-key="gryzun_base">1 800 ₽</i></b>
             </button>
-            <button type="button" class="fp-room" data-room="vent">
-              <span class="fp-room__code">04</span>
-              <strong>Вентиляция и вход</strong>
-              <small>Барьер от соседей · гель + туман</small>
+            <button type="button" class="q-row" data-select-pest="plesen">
+              <span>Чёрная плесень, грибок, запахи</span>
+              <b class="tabular">от <i data-price-key="plesen_base">1 600 ₽</i></b>
+            </button>
+            <button type="button" class="q-row" data-select-pest="blohi">
+              <span>Блохи, муравьи, мокрицы</span>
+              <b class="tabular">от <i data-price-key="blohi_base">1 400 ₽</i></b>
+            </button>
+            <button type="button" class="q-row" data-select-pest="kleschi">
+              <span>Клещи и комары на участке</span>
+              <b class="tabular">от <i data-price-key="kleschi_base">1 500 ₽</i></b>
             </button>
           </div>
 
-          <div class="fp-detail" id="roomDetail">
-            <div class="fp-detail__top">
-              <strong id="roomTitle">Спальня и диван — главный очаг клопов</strong>
-              <span class="tabular" id="roomPrice">от 1 500 ₽</span>
-            </div>
-            <p id="roomText">
-              Спреи из магазина не достают до внутренних стыков дивана и кладок яиц за плинтусом. Мы разбираем каркас, проходим швы матраса, ламели, розетки и плинтусы мелкодисперсным туманом без пятен на обивке.
-            </p>
-            <button type="button" class="fp-cta" id="roomJumpBtn" data-target-pest="klopy">
-              Посчитать обработку этой зоны →
-            </button>
+          <div class="hero-card__foot">
+            <span>Выезд по всем районам Челябинска — <strong>0 ₽</strong></span>
+            <small>Северо-Запад · Центр · ЧТЗ · ЧМЗ · Ленинский · Советский · Парковый · Чурилово · Копейск</small>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTRAST RUNNING TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span>СЕВЕРО-ЗАПАД · ЧТЗ · ЧМЗ · ЦЕНТР · ЛЕНИНСКИЙ · СОВЕТСКИЙ · ПАРКОВЫЙ · ЧУРИЛОВО · КОПЕЙСК</span>
-        <span>★</span>
-        <span>БЕЗ НАКЛЕЕК НА АВТО И ОДЕЖДЕ</span>
-        <span>★</span>
-        <span>ДОГОВОР И ГАРАНТИЯ ДО 12 МЕСЯЦЕВ</span>
-        <span>★</span>
-        <span>СЕВЕРО-ЗАПАД · ЧТЗ · ЧМЗ · ЦЕНТР · ЛЕНИНСКИЙ · СОВЕТСКИЙ · ПАРКОВЫЙ · ЧУРИЛОВО · КОПЕЙСК</span>
-        <span>★</span>
-        <span>БЕЗ НАКЛЕЕК НА АВТО И ОДЕЖДЕ</span>
-        <span>★</span>
-        <span>ДОГОВОР И ГАРАНТИЯ ДО 12 МЕСЯЦЕВ</span>
-        <span>★</span>
-      </div>
-    </div>
-
     <!-- SERVICES -->
-    <section class="section" id="services">
+    <section class="section section--white" id="services">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-kicker">6 направлений</span>
-          <h2>Решаем проблему за 1 выезд</h2>
-          <p>Нажмите на нужную карточку — услуга сразу подставится в калькулятор ниже.</p>
+          <h2>С чем помогаем</h2>
+          <p>Нажмите на нужную услугу — она сразу выберется в калькуляторе ниже.</p>
         </div>
 
         <div class="services-grid">
           <article class="s-card" data-select-pest="klopy">
             <div class="s-card__top">
-              <span class="s-num">01</span>
-              <span class="s-price tabular">от <b data-price-key="klop_base">1 500 ₽</b></span>
+              <h3>Клопы</h3>
+              <span class="s-card__price tabular">от <b data-price-key="klop_base">1 500 ₽</b></span>
             </div>
-            <h3>Клопы</h3>
-            <p>Полный разбор спального места, швы матрасов, плинтусы и розетки. Уничтожаем взрослых особей и кладки яиц.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Тщательно проходим спальные места, стыки дивана, матрас, плинтусы и розетки. Уничтожаем и взрослых особей, и кладки яиц.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
 
           <article class="s-card" data-select-pest="tarakany">
             <div class="s-card__top">
-              <span class="s-num">02</span>
-              <span class="s-price tabular">от <b data-price-key="tarakan_base">1 400 ₽</b></span>
+              <h3>Тараканы</h3>
+              <span class="s-card__price tabular">от <b data-price-key="tarakan_base">1 400 ₽</b></span>
             </div>
-            <h3>Тараканы</h3>
-            <p>Холодный туман по всей квартире или кухне кафе + гелевый барьер на вентиляцию и стояки от соседей.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Обрабатываем кухню, санузел и комнаты туманом, при необходимости ставим барьер на вентиляцию и стояки от соседей.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
 
           <article class="s-card" data-select-pest="gryzuny">
             <div class="s-card__top">
-              <span class="s-num">03</span>
-              <span class="s-price tabular">от <b data-price-key="gryzun_base">1 800 ₽</b></span>
+              <h3>Мыши и крысы</h3>
+              <span class="s-card__price tabular">от <b data-price-key="gryzun_base">1 800 ₽</b></span>
             </div>
-            <h3>Мыши и крысы</h3>
-            <p>Закрытые приманочные станции для частных домов, подвалов, складов и общепита. Безопасно для собак и кошек.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Дератизация частных домов, подвалов, складов, магазинов и общепита. Закрытые станции — безопасно для домашних животных.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
 
           <article class="s-card" data-select-pest="plesen">
             <div class="s-card__top">
-              <span class="s-num">04</span>
-              <span class="s-price tabular">от <b data-price-key="plesen_base">1 600 ₽</b></span>
+              <h3>Плесень и запахи</h3>
+              <span class="s-card__price tabular">от <b data-price-key="plesen_base">1 600 ₽</b></span>
             </div>
-            <h3>Плесень и запахи</h3>
-            <p>Зачистка и пропитка чёрной плесени в ванных и на промёрзших углах, уничтожение спор и запахов гари/сырости.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Удаляем чёрную плесень и грибок в ванных и на промёрзших углах, убираем стойкие запахи сырости, гари и животных.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
 
           <article class="s-card" data-select-pest="blohi">
             <div class="s-card__top">
-              <span class="s-num">05</span>
-              <span class="s-price tabular">от <b data-price-key="blohi_base">1 400 ₽</b></span>
+              <h3>Блохи, муравьи, мокрицы</h3>
+              <span class="s-card__price tabular">от <b data-price-key="blohi_base">1 400 ₽</b></span>
             </div>
-            <h3>Блохи, муравьи, мокрицы</h3>
-            <p>Тщательная обработка полов, ковров, плинтусов и влажных зон — особенно актуально для 1-х этажей и частного сектора.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Обработка полов, ковров, щелей и подвальных помещений. Актуально для первых этажей и частного сектора.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
 
           <article class="s-card" data-select-pest="kleschi">
             <div class="s-card__top">
-              <span class="s-num">06</span>
-              <span class="s-price tabular">от <b data-price-key="kleschi_base">1 500 ₽</b></span>
+              <h3>Клещи на участке</h3>
+              <span class="s-card__price tabular">от <b data-price-key="kleschi_base">1 500 ₽</b></span>
             </div>
-            <h3>Клещи на участке</h3>
-            <p>Акарицидная обработка дач, СНТ и дворов вокруг Челябинска. Защита участка на 1,5–2 месяца.</p>
-            <span class="s-link">Выбрать в расчёте →</span>
+            <p>Акарицидная обработка дач, СНТ и коттеджных участков вокруг Челябинска. Защита территории на 1,5–2 месяца.</p>
+            <span class="s-card__link">Рассчитать цену →</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE SYMPTOM DIAGNOSTIC + SHARP TRUTH COMPARISON -->
-    <section class="section section--ink" id="truth">
-      <div class="container">
-        <div class="sec-head sec-head--inv">
-          <span class="sec-kicker sec-kicker--red">Интерактив · Проверьте за 10 секунд</span>
-          <h2>Определите проблему по симптомам и посчитайте переплату на спреях</h2>
-        </div>
-
-        <!-- 1. Interactive Symptom Diagnostic -->
-        <div class="diag-box">
-          <div class="diag-box__head">
-            <strong>Что вы заметили дома? Нажмите на симптом:</strong>
-          </div>
-          <div class="diag-pills" id="diagPills" role="tablist">
-            <button type="button" class="diag-pill is-active" data-diag="bites">Дорожка из 3–4 укусов по утрам</button>
-            <button type="button" class="diag-pill" data-diag="kitchen">Бегают по кухне ночью, точки у мойки</button>
-            <button type="button" class="diag-pill" data-diag="mold">Тёмный налёт в углу и запах сырости</button>
-            <button type="button" class="diag-pill" data-diag="scratch">Шорохи в стенах, погрызены пакеты</button>
-            <button type="button" class="diag-pill" data-diag="jump">Кусают за ноги на 1-м этаже</button>
-          </div>
-          <div class="diag-result" id="diagResult">
-            <div>
-              <span class="diag-badge" id="diagLabel">Постельные клопы</span>
-              <h3 id="diagTitle">Нужна обработка спальных мест + плинтусов, иначе за 3 недели колония вырастет в 4 раза</h3>
-              <p id="diagDesc">Рекомендуем двойную обработку холодным туманом с разбором дивана — уничтожает взрослых особей и кладки яиц за 1 выезд (40 мин).</p>
-            </div>
-            <button type="button" class="btn btn--accent" id="diagActionBtn" data-diag-pest="klopy">Посчитать цену →</button>
-          </div>
-        </div>
-
-        <!-- 2. Interactive Spray Spend vs Master Slider -->
-        <div class="savings-box">
-          <div class="savings-box__left">
-            <div class="savings-head">
-              <strong>Сколько вы уже боретесь магазинными средствами?</strong>
-              <span class="tabular" id="sprayMonthsLabel">2 месяца</span>
-            </div>
-            <input type="range" id="sprayRange" class="spray-slider" min="1" max="12" step="1" value="4" aria-label="Срок самостоятельной борьбы" />
-            <div class="spray-ticks">
-              <span>2 недели</span>
-              <span>2 месяца</span>
-              <span>6 месяцев</span>
-            </div>
-          </div>
-
-          <div class="savings-box__stats">
-            <div class="sav-col sav-col--bad">
-              <span>Потрачено на дихлофосы и ловушки</span>
-              <strong class="tabular" id="spraySpentVal">~ 3 200 ₽</strong>
-              <small id="sprayEffectVal">Вредители привыкли и ушли в щели</small>
-            </div>
-            <div class="sav-col sav-col--good">
-              <span>1 выезд мастера с гарантией</span>
-              <strong class="tabular" id="masterCostVal">от 1 500 ₽</strong>
-              <small id="savingsDeltaVal">Экономия ~1 700 ₽ + 40 мин работы</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TACTILE CALCULATOR + PHOTO UPLOAD -->
+    <!-- CLEAN HUMAN CALCULATOR + PHOTO UPLOAD -->
     <section class="section" id="calculator">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-kicker">Онлайн-смета</span>
-          <h2>Рассчитайте цену за 30 секунд</h2>
-          <p>Отметьте параметры и при желании прикрепите фото очага с телефона — мастер сразу назовёт точную сумму без сюрпризов.</p>
+          <h2>Расчёт стоимости и заявка</h2>
+          <p>Отметьте параметры и при желании прикрепите фото следов или очага с телефона — мастер сразу назовёт точную сумму.</p>
         </div>
 
         <div class="calc-grid">
@@ -340,15 +242,15 @@
               <div class="method-list" id="methodCards" role="radiogroup">
                 <button type="button" class="m-btn" data-method="cold">
                   <strong>Холодный туман (базовый)</strong>
-                  <span>Если проблема появилась недавно</span>
+                  <span>Подходит, если проблема появилась недавно</span>
                 </button>
                 <button type="button" class="m-btn is-active" data-method="double">
-                  <strong>Двойная обработка + барьер · ХИТ</strong>
-                  <span>Два состава + защита вентиляции от соседей</span>
+                  <strong>Двойная обработка + барьер</strong>
+                  <span>Два состава + защита от соседей, максимальный эффект</span>
                 </button>
                 <button type="button" class="m-btn" data-method="eco">
                   <strong>Без запаха (микрокапсулы)</strong>
-                  <span>Для семей с маленькими детьми, аллергиков и животных</span>
+                  <span>Для семей с маленькими детьми, аллергиков и питомцев</span>
                 </button>
               </div>
             </div>
@@ -358,7 +260,7 @@
               <div class="check-list">
                 <label class="chk">
                   <input type="checkbox" id="addonUrgent" />
-                  <span>Срочный выезд сегодня (1–2 часа)</span>
+                  <span>Срочный выезд сегодня (в течение 1–2 часов)</span>
                   <b class="tabular">+300 ₽</b>
                 </label>
                 <label class="chk">
@@ -375,29 +277,29 @@
             </div>
 
             <div class="c-group">
-              <label class="c-label">5. Фото следов или очага <small>(по желанию, до 5 фото)</small></label>
+              <label class="c-label">5. Фото очага или вредителя <small>(необязательно, до 5 фото)</small></label>
               <div class="upload" id="uploadZone">
                 <input type="file" id="photoInput" accept="image/*" multiple hidden />
                 <div class="upload__text">
-                  <strong>+ Прикрепить фото с телефона</strong>
-                  <span>Поможет точно оценить масштаб проблемы до выезда</span>
+                  <strong>Прикрепить фото с телефона или компьютера</strong>
+                  <span>Поможет заранее оценить степень заражения без доплат на месте</span>
                 </div>
                 <div class="upload__thumbs" id="uploadPreviews" aria-live="polite"></div>
               </div>
             </div>
           </div>
 
-          <aside class="receipt">
-            <div class="receipt__top">
-              <span class="receipt__lbl">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</span>
-              <div class="receipt__price tabular" id="calcPriceDisplay">2 000 – 2 400 ₽</div>
-              <div class="receipt__meta">
-                <span>Время: <b id="calcTimeDisplay">35–45 мин</b></span>
+          <aside class="summary-box">
+            <div class="summary-box__top">
+              <span class="summary-box__lbl">Ориентировочная цена</span>
+              <div class="summary-box__price tabular" id="calcPriceDisplay">2 000 – 2 400 ₽</div>
+              <div class="summary-box__meta">
+                <span>Время работы: <b id="calcTimeDisplay">35–45 мин</b></span>
                 <span>Гарантия: <b id="calcWarrantyDisplay">12 мес.</b></span>
               </div>
             </div>
 
-            <ul class="receipt__list" id="calcBreakdown"></ul>
+            <ul class="summary-list" id="calcBreakdown"></ul>
 
             <form class="form" id="leadForm" novalidate>
               <div class="field">
@@ -423,7 +325,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>Куда ответить?</label>
+                <label>Как удобнее связаться</label>
                 <div class="ch-row">
                   <label class="ch"><input type="radio" name="channel" value="Telegram" checked /><span>Telegram</span></label>
                   <label class="ch"><input type="radio" name="channel" value="ВКонтакте" /><span>ВКонтакте</span></label>
@@ -433,21 +335,21 @@
 
               <div class="form-err" id="formError" hidden role="alert"></div>
 
-              <button type="submit" class="btn btn--accent btn--lg btn--full">Отправить расчёт мастеру</button>
-              <p class="form-hint">Ответим за 5–10 минут. Никакого спама.</p>
+              <button type="submit" class="btn btn--primary btn--lg btn--full">Отправить расчёт мастеру</button>
+              <p class="form-hint">Перезвоним или напишем в течение 5–10 минут. Никакого спама.</p>
             </form>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- PRICE TABLE -->
+    <!-- HONEST PRICE TABLE -->
     <section class="section section--white" id="prices">
       <div class="container">
         <div class="sec-head sec-head--row">
           <div>
-            <span class="sec-kicker">Без скрытых доплат</span>
-            <h2>Открытый прайс-лист</h2>
+            <h2>Прайс-лист</h2>
+            <p>Цены честные — фиксируем до начала обработки.</p>
           </div>
           <div class="tabs" id="priceTabs" role="tablist">
             <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="insects">Квартиры</button>
@@ -473,80 +375,71 @@
         </div>
 
         <div class="price-notes">
-          <span>✓ Выезд по Челябинску — 0 ₽</span>
-          <span>✓ Скидка 10% пенсионерам и при заказе с соседями</span>
-          <span>✓ Оплата после осмотра и подписания договора</span>
+          <span>Выезд по Челябинску — бесплатно</span>
+          <span>Скидка 10% пенсионерам и при совместном заказе с соседями</span>
+          <span>Оплата после осмотра и подписания договора</span>
         </div>
       </div>
     </section>
 
-    <!-- REAL CASE LOGS WITH INTERACTIVE FILTER -->
+    <!-- HONEST MASTER CASE LOGS ("БЫЛО / СДЕЛАЛИ / ИТОГ") -->
     <section class="section" id="cases">
       <div class="container">
-        <div class="sec-head sec-head--row">
-          <div>
-            <span class="sec-kicker">Реальные выезды</span>
-            <h2>Было / Сделали / Итог</h2>
-          </div>
-          <div class="tabs" id="caseFilters" role="tablist" aria-label="Фильтр примеров">
-            <button type="button" class="tab is-active" data-case-filter="all">Все</button>
-            <button type="button" class="tab" data-case-filter="klopy">Клопы</button>
-            <button type="button" class="tab" data-case-filter="tarakany">Тараканы</button>
-            <button type="button" class="tab" data-case-filter="plesen">Плесень</button>
-            <button type="button" class="tab" data-case-filter="gryzuny">Грызуны</button>
-          </div>
+        <div class="sec-head">
+          <h2>Примеры выполненных выездов</h2>
+          <p>Коротко о реальных ситуациях в Челябинске — без приукрашиваний и стоковых картинок.</p>
         </div>
 
-        <div class="cases-grid" id="casesGrid">
-          <article class="case-card" data-case-cat="klopy">
+        <div class="cases-grid">
+          <article class="case-card">
             <div class="case-card__top">
-              <span>Северо-Запад · 1-комн. кв.</span>
+              <span>Северо-Запад · 1-комн. квартира</span>
               <strong class="tabular">1 900 ₽</strong>
             </div>
             <h3>Клопы после покупки дивана с рук</h3>
             <dl class="case-dl">
               <dt>Было</dt>
-              <dd>Укусы каждую ночь 3 недели, следы в швах дивана и за изголовьем кровати.</dd>
+              <dd>Укусы каждую ночь в течение 3 недель, следы в швах дивана и за изголовьем кровати.</dd>
               <dt>Сделали</dt>
-              <dd>Разобрали диван, обработали холодным туманом и микрокапсулами без запаха (40 мин).</dd>
+              <dd>Разобрали диван, обработали холодным туманом и микрокапсулами без резкого запаха за 40 минут.</dd>
               <dt>Итог</dt>
-              <dd>Проблема снята с 1 выезда. Через 2 недели на контроле — чисто.</dd>
+              <dd>Укусы прекратились после 1 выезда. На контрольном созвоне через 2 недели — всё чисто.</dd>
             </dl>
           </article>
 
-          <article class="case-card" data-case-cat="tarakany">
+          <article class="case-card">
             <div class="case-card__top">
               <span>Ленинский · 2-комн. хрущёвка</span>
               <strong class="tabular">2 200 ₽</strong>
             </div>
-            <h3>Тараканы пошли из вентиляции</h3>
+            <h3>Тараканы пошли из вентиляции от соседей</h3>
             <dl class="case-dl">
               <dt>Было</dt>
-              <dd>После ремонта у соседей снизу насекомые заняли кухню и санузел, ловушки не помогали.</dd>
+              <dd>После ремонта этажом ниже насекомые массово появились на кухне и в санузле, ловушки не помогали.</dd>
               <dt>Сделали</dt>
-              <dd>Двойная обработка квартиры + профессиональный гель-барьер на вентиляцию и стояки (45 мин).</dd>
+              <dd>Двойная обработка квартиры + профессиональный гель-барьер вокруг вентрешёток и стояков (45 мин).</dd>
               <dt>Итог</dt>
-              <dd>Колония пропала за 5 дней, новых заходов нет уже 5 месяцев.</dd>
+              <dd>Через 5 дней колония исчезла, повторного захода от соседей нет уже 5 месяцев.</dd>
             </dl>
           </article>
 
-          <article class="case-card" data-case-cat="plesen">
+          <article class="case-card">
             <div class="case-card__top">
-              <span>ЧТЗ · угловая 2-комн. кв.</span>
+              <span>ЧТЗ · угловая 2-комн. квартира</span>
               <strong class="tabular">2 400 ₽</strong>
             </div>
             <h3>Чёрная плесень в санузле и углу спальни</h3>
             <dl class="case-dl">
               <dt>Было</dt>
-              <dd>Почернел промёрзший угол, стойкий запах сырости. Хлорка помогала на 2 недели.</dd>
+              <dd>После сырости почернел угол стены, стоял затхлый запах. Хлорка из магазина давала эффект на 2 недели.</dd>
               <dt>Сделали</dt>
-              <dd>Зачистка очага, пропитка фунгицидом и обработка воздуха туманом от спор (55 мин).</dd>
+              <dd>Зачистили поражённый участок, пропитали глубоким фунгицидом и обработали воздух туманом от спор (55 мин).</dd>
               <dt>Итог</dt>
-              <dd>Запах ушёл в тот же вечер, за 3 месяца грибок не вернулся.</dd>
+              <dd>Запах ушёл в тот же вечер, за 3 месяца новых очагов плесени не появилось.</dd>
             </dl>
           </article>
 
-          <article class="case-card" data-case-cat="gryzuny">
+          <article class="case-card">
             <div class="case-card__top">
               <span>Копейск · частный дом 95 м²</span>
               <strong class="tabular">2 600 ₽</strong>
@@ -554,41 +447,41 @@
             <h3>Мыши в подполе и кладовой</h3>
             <dl class="case-dl">
               <dt>Было</dt>
-              <dd>Ночные шорохи, в доме живёт собака — открытые яды использовать нельзя.</dd>
+              <dd>Осенью грызуны зашли в дом, были слышны шорохи ночью. В доме живёт собака — открытые яды исключались.</dd>
               <dt>Сделали</dt>
-              <dd>Расставили закрытые станции с мумифицирующим составом в местах прохода (50 мин).</dd>
+              <dd>Расставили закрытые приманочные станции с мумифицирующим составом в местах прохода (50 мин).</dd>
               <dt>Итог</dt>
-              <dd>За 6 дней мыши полностью ушли, запаха нет, питомец в безопасности.</dd>
+              <dd>Через 6 дней мыши полностью пропали, запаха нет, питомец в полной безопасности.</dd>
             </dl>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE PREP CHECKLIST -->
+    <!-- USEFUL INTERACTIVE PREPARATION CHECKLIST -->
     <section class="section section--white" id="prep">
       <div class="container prep-grid">
         <div class="prep-left">
-          <span class="sec-kicker">Памятка клиента</span>
-          <h2>Подготовка квартиры за 15 минут</h2>
-          <p>Отметьте пункты перед приездом мастера — мебель двигать обычно не нужно, всё проходит быстро и тихо.</p>
-          <div class="prep-notes">
-            <div><strong>01.</strong> Приезжаем в обычной одежде — соседи ничего не узнают.</div>
-            <div><strong>02.</strong> Обработка 30–50 минут, затем выдержка 2–3 часа.</div>
-            <div><strong>03.</strong> Проветриваете 30–40 минут, протираете столы — и можно домой.</div>
+          <h2>Как подготовить квартиру за 15 минут</h2>
+          <p>Сложной перестановки не нужно. Отметьте пункты перед приездом мастера — так обработка пройдёт быстрее и безопаснее.</p>
+
+          <div class="prep-steps">
+            <div><b>1.</b> Мастер приезжает в обычной одежде и переодевается только внутри квартиры.</div>
+            <div><b>2.</b> Сама обработка занимает 30–50 минут, затем квартира стоит закрытой 2–3 часа.</div>
+            <div><b>3.</b> После проветривания (30–40 мин) протрите столы и дверные ручки — можно возвращаться с детьми и питомцами.</div>
           </div>
         </div>
 
         <div class="checklist-box">
           <div class="checklist-box__head">
-            <strong>Чек-лист перед обработкой</strong>
-            <span id="prepProgress" class="tabular">0 / 5 готово</span>
+            <strong>Памятка подготовки</strong>
+            <span id="prepProgress" class="tabular">0 из 5 готово</span>
           </div>
-          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>Убрать продукты, открытую посуду и корма в холодильник или пакеты</span></label>
+          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>Убрать продукты, открытую посуду и корма питомцев в холодильник или пакеты</span></label>
           <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>Убрать в ванной зубные щётки, полотенца и косметику</span></label>
           <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>Сделать лёгкую влажную уборку до приезда мастера</span></label>
-          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>От клопов: снять постельное бельё и постирать при 60°C</span></label>
-          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>Освободить квартиру на 3 часа (вместе с домашними животными)</span></label>
+          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>При обработке от клопов: снять постельное бельё (постирать при 60°C)</span></label>
+          <label class="prep-item"><input type="checkbox" class="prep-chk" /><span>На время обработки и проветривания (3 часа) вывести людей и животных</span></label>
         </div>
       </div>
     </section>
@@ -607,34 +500,47 @@
               <span class="faq-ic">+</span>
             </button>
             <div class="faq-a">
-              <p>Нет. Обычная машина без наклеек, мастер в гражданской одежде, оборудование в закрытой сумке. Спецодежду надеваем только внутри квартиры.</p>
+              <p>Нет. Мастер приезжает на обычной машине без надписей и в повседневной одежде, оборудование заносит в закрытой сумке. Защитный костюм надевается уже внутри квартиры.</p>
             </div>
           </div>
+
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               <span>Останутся ли разводы на обоях, мебели или сильный запах?</span>
               <span class="faq-ic">+</span>
             </button>
             <div class="faq-a">
-              <p>Нет. Холодный туман и микрокапсульные составы высыхают бесследно. В тарифе «Без запаха» запах практически отсутствует.</p>
+              <p>Нет. Профессиональные микрокапсулированные препараты и холодный туман не оставляют жирных следов на обоях, ламинате и обивке. При выборе тарифа «Без запаха» запах практически не ощущается.</p>
             </div>
           </div>
+
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               <span>Безопасно ли для детей, кошек и собак?</span>
               <span class="faq-ic">+</span>
             </button>
             <div class="faq-a">
-              <p>Да, используем препараты 4 класса малоопасности. После 2–3 часов экспозиции и проветривания (30–40 мин) можно спокойно возвращаться всей семьёй.</p>
+              <p>Используем сертифицированные средства 4 класса малоопасности, разрешённые для жилых помещений. Главное — отсутствовать во время самой обработки и 2–3 часа после, затем хорошо проветрить комнаты и протереть рабочие поверхности.</p>
             </div>
           </div>
+
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              <span>Точно ли хватит одной обработки и как работает гарантия?</span>
+              <span>Точно ли хватит одной обработки?</span>
               <span class="faq-ic">+</span>
             </button>
             <div class="faq-a">
-              <p>В 90% случаев хватает 1 выезда. Если очаг запущенный или вредители идут от соседей — предупреждаем заранее и прописываем гарантию в договоре.</p>
+              <p>В большинстве случаев достаточно одного выезда, особенно если выбран комплексный метод с барьером. Если заражение запущенное или насекомые идут от неблагополучных соседей, мы честно предупреждаем сразу и фиксируем гарантийные условия в договоре.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Работаете ли с кафе, магазинами и общежитиями?</span>
+              <span class="faq-ic">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Да. Можем приехать в нерабочие часы или ночью, предоставляем договор и акты выполненных работ для проверок.</p>
             </div>
           </div>
         </div>
@@ -644,18 +550,18 @@
     <!-- DIRECT CONTACTS -->
     <section class="section section--white" id="contacts">
       <div class="container">
-        <div class="cta-block">
+        <div class="contact-box">
           <div>
-            <span class="stamp stamp--red">ЧЕЛЯБИНСК И ПРИГОРОД · 24/7</span>
-            <h2>Решим вопрос сегодня — тихо и с гарантией</h2>
-            <p>Напишите в группу ВКонтакте или отправьте расчёт в калькуляторе — ответим за 5–10 минут.</p>
-            <div class="cta-meta">
+            <h2>Нужна обработка сегодня?</h2>
+            <p>Напишите в группу ВКонтакте или оставьте расчёт выше — ответим за 5–10 минут и сразу назовём точную цену.</p>
+            <div class="contact-meta">
               <span>Телефон: <a href="tel:+73510000000" id="displayPhoneLink">+7 (351) 000-00-00</a></span>
               <span>ВКонтакте: <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer">vk.ru/travla_klopov</a></span>
+              <span>Челябинск, Копейск, Кременкуль и область</span>
             </div>
           </div>
-          <div class="cta-block__btns">
-            <a href="#calculator" class="btn btn--accent btn--lg btn--full">Рассчитать цену</a>
+          <div class="contact-box__btns">
+            <a href="#calculator" class="btn btn--primary btn--lg btn--full">Рассчитать стоимость</a>
             <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--vk btn--lg btn--full">Написать в ВКонтакте</a>
           </div>
         </div>
@@ -665,17 +571,17 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>Дезинфекция, дезинсекция, дератизация · Челябинск и Копейск</span>
+      <span>Дезинфекция, дезинсекция, дератизация · Челябинск и область</span>
       <div class="footer__right">
         <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer">vk.ru/travla_klopov</a>
-        <button type="button" class="admin-link" id="openAdminBtn" title="Редактировать цены и телефон с телефона (ПИН 7474)">⚙ Управление ценами</button>
+        <button type="button" class="admin-link" id="openAdminBtn" title="Редактировать цены и телефон с телефона (ПИН 7474)">Управление ценами</button>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bar -->
+  <!-- Mobile Bottom Bar -->
   <div class="mobile-bar">
-    <a href="#calculator" class="btn btn--accent">Рассчитать цену</a>
+    <a href="#calculator" class="btn btn--primary">Рассчитать цену</a>
     <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Написать в ВК</a>
   </div>
 
@@ -685,13 +591,13 @@
     <div class="modal__box">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
       <h3 id="leadModalTitle">Заявка сформирована</h3>
-      <p class="modal__sub">Вот в таком виде заявка с параметрами и фото приходит в Telegram или ВКонтакте:</p>
+      <p class="modal__sub">Вот так готовая заявка с параметрами и фото приходит в Telegram или ВКонтакте:</p>
       <pre class="lead-pre" id="leadPreviewText"></pre>
       <div class="modal__btns">
         <a href="https://vk.ru/travla_klopov" target="_blank" rel="noopener noreferrer" class="btn btn--vk btn--full">Открыть группу ВК и отправить</a>
         <button type="button" class="btn btn--outline btn--full" id="copyLeadBtn">Скопировать текст</button>
       </div>
-      <p class="modal__note">При запуске подключим Telegram-бота — заявки с фото полетят напрямую в Telegram.</p>
+      <p class="modal__note">При запуске подключим Telegram-бота — заявки с фото будут прилетать автоматически.</p>
     </div>
   </div>
 
@@ -706,7 +612,7 @@
         <p class="modal__sub">Демо-режим владельца: меняйте цены и номер телефона прямо с телефона. ПИН: <strong>7474</strong></p>
         <div class="pin-row">
           <input type="password" inputmode="numeric" maxlength="4" id="adminPinInput" placeholder="ПИН (7474)" />
-          <button type="button" class="btn btn--accent" id="adminPinSubmit">Войти</button>
+          <button type="button" class="btn btn--primary" id="adminPinSubmit">Войти</button>
         </div>
         <div class="form-err" id="adminPinError" hidden>Неверный ПИН. Для демо введите 7474.</div>
       </div>
@@ -722,13 +628,13 @@
           <div class="field"><label for="editBlohi">Блохи / муравьи, ₽</label><input type="number" id="editBlohi" step="100" /></div>
         </div>
         <div class="modal__btns modal__btns--row">
-          <button type="button" class="btn btn--accent" id="saveAdminBtn">Сохранить</button>
+          <button type="button" class="btn btn--primary" id="saveAdminBtn">Сохранить</button>
           <button type="button" class="btn btn--outline" id="resetAdminBtn">Сбросить</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

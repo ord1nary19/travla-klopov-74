@@ -8,7 +8,7 @@
     adminPin: '7474',
   };
 
-  const STORAGE_KEY = 'ses74_sharp_cfg_v5';
+  const STORAGE_KEY = 'ses74_human_cfg_v4';
 
   const DEFAULT_CONFIG = {
     phone: '+7 (351) 000-00-00',
@@ -19,33 +19,6 @@
       plesen_base: 1600,
       blohi_base: 1400,
       kleschi_base: 1500,
-    },
-  };
-
-  const ROOM_META = {
-    bedroom: {
-      title: 'Спальня и диван — главный очаг клопов',
-      priceKey: 'klop_base',
-      pest: 'klopy',
-      text: 'Спреи из магазина не достают до внутренних стыков дивана и кладок яиц за плинтусом. Мы разбираем каркас, проходим швы матраса, ламели, розетки и плинтусы мелкодисперсным туманом без пятен на обивке.',
-    },
-    kitchen: {
-      title: 'Кухня — скрытые колонии тараканов',
-      priceKey: 'tarakan_base',
-      pest: 'tarakany',
-      text: 'Тараканы прячутся за задней стенкой холодильника, под цоколем гарнитура и вокруг мойки. Проходим все тёплые зоны холодным туманом и ставим барьер по коммуникациям.',
-    },
-    bath: {
-      title: 'Санузел и углы — плесень, грибок, мокрицы',
-      priceKey: 'plesen_base',
-      pest: 'plesen',
-      text: 'Обычная хлорка отбеливает только верхний слой, оставляя споры в стене. Мы зачищаем очаг, пропитываем профессиональным фунгицидом и обрабатываем воздух от спор.',
-    },
-    vent: {
-      title: 'Вентиляция и стояки — защита от соседей',
-      priceKey: 'tarakan_base',
-      pest: 'tarakany',
-      text: 'Если в доме есть неблагополучная квартира, насекомые возвращаются по вентканалам и трубам. Наносим профессиональный гель-барьер длительного действия вокруг всех входов.',
     },
   };
 
@@ -75,7 +48,6 @@
 
   let config = loadConfig();
   let state = {
-    room: 'bedroom',
     pest: 'klopy',
     prop: '1k',
     method: 'double',
@@ -108,7 +80,6 @@
       // ignore storage errors
     }
     syncPricesAndContacts();
-    renderRoomDetail();
     renderPriceTable();
     updateCalculator();
   }
@@ -133,36 +104,6 @@
       link.textContent = config.phone;
       link.href = cleanTel(config.phone);
     }
-  }
-
-  /* Interactive Apartment Treatment Map */
-  function renderRoomDetail() {
-    const info = ROOM_META[state.room];
-    if (!info) return;
-    const t = document.getElementById('roomTitle');
-    const p = document.getElementById('roomPrice');
-    const tx = document.getElementById('roomText');
-    const btn = document.getElementById('roomJumpBtn');
-    if (t) t.textContent = info.title;
-    if (p) p.textContent = `от ${rub(config.prices[info.priceKey] || 1500)}`;
-    if (tx) tx.textContent = info.text;
-    if (btn) btn.setAttribute('data-target-pest', info.pest);
-  }
-
-  function initRoomMap() {
-    const map = document.getElementById('roomMap');
-    const btn = document.getElementById('roomJumpBtn');
-    map?.addEventListener('click', (e) => {
-      const r = e.target.closest('[data-room]');
-      if (!r) return;
-      state.room = r.getAttribute('data-room');
-      map.querySelectorAll('[data-room]').forEach((x) => x.classList.toggle('is-active', x === r));
-      renderRoomDetail();
-    });
-    btn?.addEventListener('click', () => {
-      jumpToCalc(btn.getAttribute('data-target-pest'));
-    });
-    renderRoomDetail();
   }
 
   function calc() {
@@ -409,7 +350,7 @@
     if (!boxes.length || !label) return;
     function update() {
       const done = Array.from(boxes).filter((b) => b.checked).length;
-      label.textContent = `${done} / ${boxes.length} готово`;
+      label.textContent = `${done} из ${boxes.length} готово`;
     }
     boxes.forEach((b) => b.addEventListener('change', update));
   }
@@ -474,7 +415,7 @@
       if (state.docs) addons.push('Договор и акт');
 
       const text = [
-        'Заявка с сайта (Дезслужба · Челябинск)',
+        'Заявка с сайта (Дезинфекция · Челябинск)',
         '────────────────────',
         `Имя: ${name}`,
         `Телефон: ${phone}`,
@@ -648,121 +589,7 @@
     });
   });
 
-  const DIAG_META = {
-    bites: {
-      label: 'Постельные клопы',
-      title: 'Нужна обработка спальных мест + плинтусов, иначе за 3 недели колония вырастет в 4 раза',
-      desc: 'Рекомендуем двойную обработку холодным туманом с разбором дивана — уничтожает взрослых особей и кладки яиц за 1 выезд (40 мин).',
-      pest: 'klopy',
-    },
-    kitchen: {
-      label: 'Рыжие / чёрные тараканы',
-      title: 'Магазинные ловушки не остановят приток из вентиляции — нужен туман + барьер',
-      desc: 'Обрабатываем кухню, зону за холодильником и ставим профессиональный гель-барьер на вентиляцию и стояки труб.',
-      pest: 'tarakany',
-    },
-    mold: {
-      label: 'Чёрная плесень и грибок',
-      title: 'Споры грибка уже в воздухе — обычная хлорка снимает только верхний слой на 10 дней',
-      desc: 'Зачищаем поражённый угол, пропитываем глубоким фунгицидом и обрабатываем помещение туманом от спор и запаха сырости.',
-      pest: 'plesen',
-    },
-    scratch: {
-      label: 'Мыши / крысы (дератизация)',
-      title: 'Закрытые приманочные станции без запаха — безопасно для домашних животных',
-      desc: 'Расставляем станции с мумифицирующим составом в местах прохода: грызуны уходят за 5–7 дней без неприятного запаха.',
-      pest: 'gryzuny',
-    },
-    jump: {
-      label: 'Земляные / подвальные блохи',
-      title: 'Часто поднимаются с подвала или на обуви — обрабатываются полы, ковры и нижняя часть стен',
-      desc: 'Один выезд холодным туманом полностью снимает проблему за 35 минут, безопасно для детей и животных после проветривания.',
-      pest: 'blohi',
-    },
-  };
-
-  function initInteractiveExtras() {
-    // 1. Symptom Diagnostic
-    const pills = document.getElementById('diagPills');
-    const actionBtn = document.getElementById('diagActionBtn');
-    pills?.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-diag]');
-      if (!b) return;
-      const key = b.getAttribute('data-diag');
-      const info = DIAG_META[key];
-      if (!info) return;
-      pills.querySelectorAll('[data-diag]').forEach((p) => p.classList.toggle('is-active', p === b));
-      document.getElementById('diagLabel').textContent = info.label;
-      document.getElementById('diagTitle').textContent = info.title;
-      document.getElementById('diagDesc').textContent = info.desc;
-      actionBtn?.setAttribute('data-diag-pest', info.pest);
-    });
-    actionBtn?.addEventListener('click', () => {
-      jumpToCalc(actionBtn.getAttribute('data-diag-pest'));
-    });
-
-    // 2. Interactive Spray Spend Slider
-    const slider = document.getElementById('sprayRange');
-    const mLabel = document.getElementById('sprayMonthsLabel');
-    const spentEl = document.getElementById('spraySpentVal');
-    const effEl = document.getElementById('sprayEffectVal');
-    const costEl = document.getElementById('masterCostVal');
-    const deltaEl = document.getElementById('savingsDeltaVal');
-
-    function updateSavings() {
-      if (!slider) return;
-      const steps = Number(slider.value) || 4; // 1 step = 2 weeks
-      const weeks = steps * 2;
-      const spent = steps * 800;
-      const base = Number(config.prices.klop_base) || 1500;
-      const diff = spent - base;
-
-      if (mLabel) {
-        if (weeks < 4) mLabel.textContent = `${weeks} недели`;
-        else {
-          const months = Math.round((weeks / 4) * 10) / 10;
-          const mTxt = Number.isInteger(months) ? months : String(months).replace('.', ',');
-          mLabel.textContent = `${mTxt} мес.`;
-        }
-      }
-      if (spentEl) spentEl.textContent = `~ ${spent.toLocaleString('ru-RU')} ₽`;
-      if (costEl) costEl.textContent = `от ${base.toLocaleString('ru-RU')} ₽`;
-      if (effEl) {
-        effEl.textContent =
-          steps <= 2
-            ? 'Едкий запах, а кладки яиц в щелях остались целы'
-            : steps <= 6
-            ? 'Вредители привыкли к бытовым спреям и расплодились'
-            : 'Слитые деньги и нервы — колония заняла всю квартиру';
-      }
-      if (deltaEl) {
-        deltaEl.textContent =
-          diff > 0
-            ? `Переплата на спреях ~${diff.toLocaleString('ru-RU')} ₽ · мастер решает за 40 мин`
-            : '1 выезд на 40 мин вместо недель борьбы с баллончиками';
-      }
-    }
-    slider?.addEventListener('input', updateSavings);
-    updateSavings();
-
-    // 3. Interactive Case Filters
-    const filters = document.getElementById('caseFilters');
-    const grid = document.getElementById('casesGrid');
-    filters?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-case-filter]');
-      if (!btn) return;
-      const cat = btn.getAttribute('data-case-filter');
-      filters.querySelectorAll('[data-case-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      grid?.querySelectorAll('[data-case-cat]').forEach((card) => {
-        const match = cat === 'all' || card.getAttribute('data-case-cat') === cat;
-        card.classList.toggle('is-hidden', !match);
-      });
-    });
-  }
-
   syncPricesAndContacts();
-  initRoomMap();
-  initInteractiveExtras();
   initCalculator();
   initPhotos();
   initPriceTabs();
